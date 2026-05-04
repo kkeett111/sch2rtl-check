@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=解析 SchDoc 信号
+Name[en]=Parse SchDoc Signals
+Comment=从 Altium SchDoc 提取网络/信号名（sch2rtl-check）
+Comment[en]=Extract net/signal names from Altium SchDoc (sch2rtl-check)
+Exec="__REPO_ROOT__/scripts/sch2rtl_parse_schdoc_gui.sh"
+Icon=applications-engineering
+Terminal=false
+Categories=Development;Engineering;
+Keywords=Altium;SchDoc;FPGA;Verilog;

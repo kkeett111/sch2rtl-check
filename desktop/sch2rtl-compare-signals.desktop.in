@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=原理图与 RTL 比对
+Name[en]=Compare Schematic vs RTL
+Comment=比对原理图信号与 Verilog 端口并可选生成报告（sch2rtl-check）
+Comment[en]=Match schematic signals to Verilog ports; optional report (sch2rtl-check)
+Exec="__REPO_ROOT__/scripts/sch2rtl_compare_signals_gui.sh"
+Icon=applications-engineering
+Terminal=false
+Categories=Development;Engineering;
+Keywords=Altium;Verilog;FPGA;XDC;
