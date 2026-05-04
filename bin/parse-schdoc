@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Shortcut to parse Altium SchDoc files and extract signal names.
+# Usage: parse-schdoc <schematic_dir_or_file> [options]
+#
+# Examples:
+#   parse-schdoc ./schematics --group --output signals.json
+#   parse-schdoc board.SchDoc --format csv --filter SOC0_
+
+SKILL_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+exec python3 "${SKILL_DIR}/scripts/parse_schdoc.py" "$@"

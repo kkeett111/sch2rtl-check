@@ -39,6 +39,10 @@ description: FPGA全流程开发技能——覆盖Altium原理图解析、Verilo
 SchDoc是OLE2二进制格式，用olefile提取信号名：
 
 ```bash
+# 使用快捷方式
+parse-schdoc <原理图目录> --group --output signals.json
+
+# 或直接调用Python脚本
 python <skill-path>/scripts/parse_schdoc.py <原理图目录> --group --output signals.json
 ```
 
@@ -76,6 +80,10 @@ RTL只有一套程序（三片FPGA装载相同bit文件）
 ### 2.1 端口提取
 
 ```bash
+# 使用快捷方式
+parse-verilog-ports <verilog目录> --top sx_top --recursive --format txt
+
+# 或直接调用Python脚本
 python <skill-path>/scripts/parse_verilog_ports.py <verilog目录> --top sx_top --recursive --format txt
 ```
 
@@ -308,6 +316,14 @@ Bit0:     ACQ_B1
 ### 3.1 自动化比对
 
 ```bash
+# 使用快捷方式（推荐一键命令）
+sch2rtl-check <原理图目录> <Verilog目录> --sch-filter "SOC0_" --xdc --output report.md
+
+# 或使用 compare-signals 快捷方式
+compare-signals --sch-dir <原理图目录> --rtl-dir <Verilog目录> \
+  --sch-filter "SOC0_" --xdc --output report.md
+
+# 或直接调用Python脚本
 python <skill-path>/scripts/compare_signals.py \
   --sch-dir <原理图目录> --rtl-dir <Verilog目录> \
   --sch-filter "SOC0_" --xdc --output report.md
@@ -592,11 +608,50 @@ end
 
 ## 七、脚本工具
 
+### 7.1 快捷方式（推荐使用）
+
+`bin/` 目录下提供了便捷的命令行入口，加入 `PATH` 后可直接调用：
+
+```bash
+# 将 bin/ 加入 PATH（在 .bashrc 或 .zshrc 中添加）
+export PATH="<skill-path>/bin:$PATH"
+```
+
+| 快捷方式 | 功能 | 等效命令 |
+|---------|------|---------|
+| `parse-schdoc` | 解析Altium SchDoc提取信号 | `python scripts/parse_schdoc.py` |
+| `parse-verilog-ports` | 解析Verilog端口声明 | `python scripts/parse_verilog_ports.py` |
+| `compare-signals` | 信号比对+报告生成+XDC建议 | `python scripts/compare_signals.py` |
+| `sch2rtl-check` | 一键完整流程（解析+比对） | `compare-signals --sch-dir ... --rtl-dir ...` |
+
+快速示例：
+
+```bash
+# 一键完整比对
+sch2rtl-check ./schematics ./rtl --sch-filter SOC0_ --xdc --output report.md
+
+# 只解析原理图信号
+parse-schdoc ./schematics --group --output signals.json
+
+# 只解析Verilog端口
+parse-verilog-ports ./rtl --top sx_top --recursive --format txt
+
+# 只做信号比对（已有JSON时）
+compare-signals signals.json ports.json --output report.md
+```
+
+### 7.2 Python脚本
+
 | 脚本 | 功能 | 使用场景 |
 |------|------|---------|
 | `scripts/parse_schdoc.py` | 解析Altium SchDoc提取信号 | 原理图审查 |
 | `scripts/parse_verilog_ports.py` | 解析Verilog端口声明 | 代码理解 |
 | `scripts/compare_signals.py` | 信号比对+报告生成+XDC建议 | 硬件匹配 |
+
+依赖安装：
+```bash
+pip install -r <skill-path>/requirements.txt
+```
 
 ### 外部工具链（来自关联Skills）
 

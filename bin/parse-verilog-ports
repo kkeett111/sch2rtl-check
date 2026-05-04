@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Shortcut to parse Verilog/SystemVerilog files and extract module ports.
+# Usage: parse-verilog-ports <verilog_dir_or_file> [options]
+#
+# Examples:
+#   parse-verilog-ports ./rtl --top sx_top --recursive --format txt
+#   parse-verilog-ports top_module.v --format csv --output ports.csv
+
+SKILL_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+exec python3 "${SKILL_DIR}/scripts/parse_verilog_ports.py" "$@"
