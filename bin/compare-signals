@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Shortcut to compare schematic signals against RTL ports.
+# Usage: compare-signals [signals.json ports.json | --sch-dir <dir> --rtl-dir <dir>] [options]
+#
+# Examples:
+#   compare-signals --sch-dir ./schematics --rtl-dir ./rtl --sch-filter SOC0_ --xdc
+#   compare-signals signals.json ports.json --output report.md
+
+SKILL_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+exec python3 "${SKILL_DIR}/scripts/compare_signals.py" "$@"
